@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doorstep car wash, Nagpur</title>
+<meta name="claude:search" content="A one-page booking site for a doorstep car and bike wash in Nagpur. Visitors see prices, pick a service and slot, and send the booking on WhatsApp. Simple blue and yellow design.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f8;--ink:#0d3550;--box:#fff;--line:#0d3550;--sun:#ffd23f;--on:#0d3550;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#08202f;--ink:#e6f4f8;--box:#0f2e42;--line:#8fc3d6}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#08202f;--ink:#e6f4f8;--box:#0f2e42;--line:#8fc3d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.5 'Anek Latin',system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:2rem 1.25rem}
+h1{font-size:clamp(2.4rem,11vw,3.4rem);font-weight:800;line-height:1;margin:0 0 .5rem}
+h2{margin:2.25rem 0 .5rem;font-size:1.4rem}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:2px dashed var(--line)}
+li b{font-size:1.3rem}
+label{display:block;font-weight:600;margin-top:1rem}
+input,select,textarea,button{width:100%;font:inherit;color:var(--ink);background:var(--box);border:2px solid var(--line);border-radius:6px;padding:.7rem}
+button{margin-top:1.5rem;background:var(--sun);color:var(--on);font-weight:800;border-color:var(--on);cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Wash2Fast</h1>
+<p><strong>We wash your car where it’s parked.</strong></p>
+<p>Doorstep car and bike wash in Nagpur, 3 to 8 pm.</p>
+<h2>Prices</h2>
+<ul>
+<li>Bike wash <b>₹80</b></li>
+<li>Car exterior <b>₹250</b></li>
+<li>Car exterior and interior <b>₹400</b></li>
+<li>4 exterior car washes <b>₹800</b></li>
+</ul>
+<h2>Book a slot</h2>
+<form id="f">
+<label for="n">Your name</label><input id="n" required>
+<label for="s">Service</label>
+<select id="s"><option>Bike wash</option><option selected>Car exterior</option><option>Car exterior and interior</option><option>4 exterior car washes</option></select>
+<label for="d">Date</label><input id="d" type="date" required>
+<label for="t">Time</label>
+<select id="t"><option>3 pm</option><option>4 pm</option><option>5 pm</option><option>6 pm</option><option>7 pm</option></select>
+<label for="a">Address</label><textarea id="a" rows="2" required></textarea>
+<button>Send booking on WhatsApp</button>
+<p id="m" role="status">Your slot is confirmed once we reply.</p>
+</form>
+</main>
+<script>
+// Put your WhatsApp number here: 91 followed by 10 digits
+const PHONE = "918208675810";
+const $ = id => document.getElementById(id);
+const now = new Date();
+$("d").min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!PHONE) { $("m").textContent = "Booking isn’t set up yet. Please contact us directly."; return; }
+  const text = `Hi Wash2Fast! I want to book a wash.\nName: ${$("n").value}\nService: ${$("s").value}\nDate: ${$("d").value}, ${$("t").value}\nAddress: ${$("a").value}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
